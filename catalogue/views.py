@@ -1,5 +1,6 @@
 from urllib.parse import urlencode
 
+from django.http import Http404
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Count, Q
@@ -110,12 +111,17 @@ def product_list(request):
 
 @cache_public_page
 def product_detail(request, slug):
-    product = get_object_or_404(
-        Product.objects.filter(is_published=True)
-        .select_related('category', 'brand')
-        .prefetch_related('images', 'pack_sizes'), 
-        slug=slug
-    )
+    product = (Product.objects.filter(is_published=True)
+               .select_related('category', 'brand')
+               .prefetch_related('images', 'pack_sizes')
+               .filter(slug=slug).first())
+    if product is None:
+        # A hidden duplicate merged into another product: send its old address there for good (301)
+        merged = (Product.objects.filter(slug=slug, is_published=False, merged_into__is_published=True)
+                  .values_list('merged_into__slug', flat=True).first())
+        if merged:
+            return redirect('catalogue:product_detail', slug=merged, permanent=True)
+        raise Http404("No product found")
     
     # Get primary image
     primary_image = product.images.filter(is_primary=True).first()
