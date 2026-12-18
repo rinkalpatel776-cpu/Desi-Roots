@@ -857,3 +857,35 @@ class FooterAndMobileFilterTests(TestCase):
         self.assertContains(response, 'data-bs-target="#catalogueFilters"')
         self.assertContains(response, 'class="collapse d-lg-block" id="catalogueFilters"')
         self.assertEqual([b.name for b in response.context['brands']], ['Heera'])
+
+
+class MergedProductRedirectTests(TestCase):
+    """A duplicate merged into another product keeps its old address working with a permanent redirect."""
+
+    def setUp(self):
+        self.cat = Category.objects.create(name='Spices & Masalas', slug='spices-masalas')
+        self.keep = Product.objects.create(name='East End Ajwain Seeds', slug='east-end-ajwain-seeds',
+                                           category=self.cat, is_published=True)
+        self.old = Product.objects.create(name='East End Ajwain Seeds - ZIP', slug='east-end-ajwain-seeds-zip',
+                                          category=self.cat, is_published=False, merged_into=self.keep)
+
+    def test_old_address_redirects_permanently_to_kept_product(self):
+        response = self.client.get('/products/east-end-ajwain-seeds-zip/')
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response['Location'], '/products/east-end-ajwain-seeds/')
+
+    def test_no_redirect_when_kept_product_is_hidden(self):
+        Product.objects.filter(pk=self.keep.pk).update(is_published=False)
+        self.assertEqual(self.client.get('/products/east-end-ajwain-seeds-zip/').status_code, 404)
+
+    def test_hidden_product_not_merged_is_still_404(self):
+        Product.objects.filter(pk=self.old.pk).update(merged_into=None)
+        self.assertEqual(self.client.get('/products/east-end-ajwain-seeds-zip/').status_code, 404)
+
+    def test_unknown_address_is_404(self):
+        self.assertEqual(self.client.get('/products/no-such-product/').status_code, 404)
+
+    def test_merged_duplicate_stays_out_of_sitemap(self):
+        body = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('/products/east-end-ajwain-seeds/', body)
+        self.assertNotIn('east-end-ajwain-seeds-zip', body)

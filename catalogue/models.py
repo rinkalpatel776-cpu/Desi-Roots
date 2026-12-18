@@ -152,6 +152,11 @@ class Product(models.Model):
     badge = models.CharField(max_length=50, blank=True, help_text="e.g., Best Seller, New, Featured")
     meta_title = models.CharField(max_length=150, blank=True)
     meta_description = models.TextField(blank=True)
+    # A duplicate that was merged into another product (same item, other pack sizes): it stays unpublished
+    # and its old web address sends visitors and Google to the product it was merged into
+    merged_into = models.ForeignKey(
+        'self', on_delete=models.SET_NULL, blank=True, null=True, related_name='merged_duplicates',
+        help_text="Only for a hidden duplicate: its old page redirects to this product.")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

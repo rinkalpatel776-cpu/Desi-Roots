@@ -329,6 +329,7 @@ class ProductAdmin(ImportExportModelAdmin):
     list_editable = ('is_published', 'is_featured', 'badge')
     search_fields = ('name', 'sku', 'category__name', 'brand__name')
     prepopulated_fields = {'slug': ('name',)}
+    raw_id_fields = ('merged_into',)  # a search box, not a drop-down of ~2,000 products
     inlines = [PackSizeInline, ProductImageInline]
     actions = ['make_published', 'make_unpublished']
 
