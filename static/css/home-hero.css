@@ -216,3 +216,48 @@
 
 /* Speed (21 Nov 2026): the <picture> wrappers around hero images take no part in the layout */
 .hs picture { display: contents; }
+
+/* ==========================================================================
+   Slide 1, "premium" test (Dec 2026), tablets and computers only. A wordless copy of the photo
+   (the baked-in words blurred and darkened away) with real text on top: spaced capitals,
+   a serif headline, a thin gold rule and squarer, quieter buttons. Phones keep the layout above.
+   ========================================================================== */
+.hs-p-text { display: none; }
+@media (min-width: 768px) {
+  .hs .sp-hero-wrapper.hs-premium {
+    align-items: center;
+    background-image:
+      linear-gradient(90deg, rgba(16, 10, 6, .55) 0%, rgba(16, 10, 6, .25) 38%, rgba(16, 10, 6, 0) 55%),
+      url('../images/hero/spices-wide-1400.webp');
+    background-position: left center;
+  }
+  .hs-premium .hs-p-text { display: block; max-width: 42rem; margin-bottom: 2.2rem; }
+  .hs-p-tag { font-family: var(--sp-font-body); font-size: .8rem; font-weight: 600; letter-spacing: .32em;
+    text-transform: uppercase; color: #E2C489; margin: 0 0 1.4rem; }
+  .hs-p-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+    line-height: 1.04; color: #FAF3E6; margin: 0 0 1.6rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+  .hs-p-rule { display: block; width: 64px; height: 1px; background: #D6B67A; margin: 0 0 1.3rem; }
+  .hs-p-lead { font-family: var(--sp-font-body); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
+    color: #EDE3D6; margin: 0; line-height: 1.9; }
+  .hs-premium .sp-hero-container { padding-top: 3rem; padding-bottom: 4rem; }
+  .hs-premium .sp-hero-actions .btn { border-radius: 2px; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .9rem 1.7rem; box-shadow: none; }
+  .hs-premium .sp-hero-actions .btn i { display: none; }
+  .hs-premium .btn-hero-outline { border-width: 1px; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* Tablets crop the photo's right side, so keep the spices in view and darken more behind the words */
+  .hs .sp-hero-wrapper.hs-premium {
+    background-image:
+      linear-gradient(90deg, rgba(16, 10, 6, .8) 0%, rgba(16, 10, 6, .55) 55%, rgba(16, 10, 6, .1) 100%),
+      url('../images/hero/spices-wide-1400.webp');
+    background-position: 35% center;
+  }
+}
+@media (min-width: 1400px) {
+  .hs .sp-hero-wrapper.hs-premium {
+    background-image:
+      linear-gradient(90deg, rgba(16, 10, 6, .55) 0%, rgba(16, 10, 6, .25) 38%, rgba(16, 10, 6, 0) 55%),
+      url('../images/hero/spices-wide-2048.webp');
+  }
+}
