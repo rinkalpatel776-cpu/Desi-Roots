@@ -63,14 +63,13 @@
         
         <h1 class="h2 text-dark mb-2">{{ product.name }}</h1>
         
-        <div class="d-flex align-items-center gap-3 mb-4">
+        {# Phones: one detail per line; wider screens: a row that wraps cleanly (spacing, no dividers to dangle) #}
+        <div class="d-flex flex-column flex-sm-row flex-sm-wrap align-items-sm-center column-gap-4 row-gap-1 mb-4">
           {% if product.sku %}
           <span class="text-muted">SKU: <span class="font-monospace text-dark">{{ product.sku }}</span></span>
-          <span class="text-muted">|</span>
           {% endif %}
           <span class="text-muted">Category: <a href="/products/?category={{ product.category.slug }}" class="text-olive fw-medium">{{ product.category.name }}</a></span>
           {% if product.brand %}
-          <span class="text-muted">|</span>
           <span class="text-muted">Brand: <a href="/products/?brand={{ product.brand.slug }}" class="text-olive fw-medium">{{ product.brand.name }}</a></span>
           {% endif %}
         </div>
