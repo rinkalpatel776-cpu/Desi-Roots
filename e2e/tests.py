@@ -88,6 +88,25 @@ class BrowserJourneyTests(StaticLiveServerTestCase):
                 self.assertEqual(page.locator('h1').count(), 1, f'{path} at {viewport}')
                 self.no_sideways_scroll(page)
 
+    def test_product_details_stack_on_phone_and_whatsapp_button_is_small(self):
+        from core.models import SiteSettings
+        s = SiteSettings.objects.first() or SiteSettings()
+        s.whatsapp_link = 'https://wa.me/'  # test value: the button only shows when a link is set
+        s.save()
+        Product.objects.filter(pk=self.chilli.pk).update(sku='22031')
+        for viewport, stacked, max_button in ((PHONE, True, 44), ({'width': 768, 'height': 1024}, False, 48),
+                                              (DESKTOP, False, 56)):
+            page = self.page(viewport)
+            page.goto(self.live_server_url + '/products/heera-chilli-powder/')
+            tops = page.evaluate("[...document.querySelector('h1').nextElementSibling.children]"
+                                 ".map(e => Math.round(e.getBoundingClientRect().top))")
+            self.assertEqual(len(tops), 3, 'SKU, Category and Brand')
+            self.assertEqual(len(set(tops)) == 3, stacked, f'one per line only on phones: {tops} at {viewport}')
+            self.assertNotIn('|', page.locator('h1 + div').inner_text())
+            size = page.evaluate("document.querySelector('.sp-whatsapp-float').getBoundingClientRect().width")
+            self.assertLessEqual(size, max_button, f'WhatsApp button at {viewport}')
+            self.no_sideways_scroll(page)
+
     def test_hero_slider_keeps_moving_after_clicks_and_hover(self):
         page = self.page()
         page.goto(self.live_server_url + '/')
