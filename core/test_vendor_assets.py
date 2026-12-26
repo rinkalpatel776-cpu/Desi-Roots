@@ -17,7 +17,7 @@ VENDOR = BASE / 'static' / 'vendor'
 # here, then rebuild the font and CSS from Bootstrap Icons 1.11.3 with pyftsubset (fonttools), keeping only these.
 ICONS = sorted(set("""search whatsapp x envelope telephone chat-left-text grid-3x3-gap funnel x-circle geo-alt
     chevron-right chevron-left chevron-down arrow-right truck telephone-fill tags send question-circle house
-    geo-alt-fill envelope-fill check-lg chat-square-text chat-left-dots briefcase basket2 award""".split()))
+    geo-alt-fill envelope-fill check-lg chat-square-text chat-left-dots briefcase basket2 award facebook instagram""".split()))
 
 
 def site_files():

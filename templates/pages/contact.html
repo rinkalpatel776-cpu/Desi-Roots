@@ -95,6 +95,16 @@
                 <i class="bi bi-envelope" aria-hidden="true"></i>Email
               </a>
               {% endif %}
+              {% if site_settings.facebook_url %}
+              <a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener" class="btn btn-contact-fb">
+                <i class="bi bi-facebook" aria-hidden="true"></i>Facebook
+              </a>
+              {% endif %}
+              {% if site_settings.instagram_url %}
+              <a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener" class="btn btn-contact-ig">
+                <i class="bi bi-instagram" aria-hidden="true"></i>Instagram
+              </a>
+              {% endif %}
             </div>
           </div>
         </div>

@@ -271,3 +271,24 @@ class NoStreetAddressTests(TestCase):
             self.assertIn('Bristol, United Kingdom', body, name)
             for street in ('Halls Garden', 'BS34', 'Stoke Gifford'):
                 self.assertNotIn(street, body, name)
+
+
+class SocialLinksTests(TestCase):
+    """Facebook and Instagram come from Site Settings (added 27 Dec 2026) and hide when blank."""
+
+    def test_icons_show_only_when_set(self):
+        from core.models import SiteSettings
+        s = SiteSettings.objects.first() or SiteSettings()
+        s.facebook_url, s.instagram_url = '', ''
+        s.save()
+        for path in ('/', '/contact/'):
+            body = self.client.get(path).content.decode()
+            self.assertNotIn('bi-facebook', body, path)
+            self.assertNotIn('bi-instagram', body, path)
+        s.facebook_url = 'https://www.facebook.com/example'
+        s.instagram_url = 'https://www.instagram.com/example'
+        s.save()
+        body = self.client.get('/contact/').content.decode()
+        self.assertEqual(body.count('href="https://www.facebook.com/example"'), 2)  # footer + contact button
+        self.assertEqual(body.count('href="https://www.instagram.com/example"'), 2)
+        self.assertIn('aria-label="Desi Roots on Facebook"', body)

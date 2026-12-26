@@ -785,7 +785,9 @@ footer .footer-bottom {
 
 /* Contact page Call and Email buttons, same shape as the WhatsApp button */
 .btn-contact-call,
-.btn-contact-email {
+.btn-contact-email,
+.btn-contact-fb,
+.btn-contact-ig {
   color: #ffffff !important;
   border: none;
   border-radius: 8px;
@@ -799,8 +801,12 @@ footer .footer-bottom {
 }
 .btn-contact-call { background-color: var(--sp-saffron-text); }
 .btn-contact-email { background-color: var(--sp-olive); }
+.btn-contact-fb { background-color: #1565C0; }  /* darker Facebook blue: 5.8:1 with white */
+.btn-contact-ig { background-color: #B0306F; }  /* Instagram magenta: 6.0:1 with white */
 @media (hover: hover) and (pointer: fine) { .btn-contact-call:hover,
-.btn-contact-email:hover {
+.btn-contact-email:hover,
+.btn-contact-fb:hover,
+.btn-contact-ig:hover {
   color: #ffffff !important;
   opacity: 0.9;
   transform: translateY(-1px);
