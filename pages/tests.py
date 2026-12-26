@@ -292,3 +292,20 @@ class SocialLinksTests(TestCase):
         self.assertEqual(body.count('href="https://www.facebook.com/example"'), 2)  # footer + contact button
         self.assertEqual(body.count('href="https://www.instagram.com/example"'), 2)
         self.assertIn('aria-label="Desi Roots on Facebook"', body)
+
+
+class RoundLogoTests(TestCase):
+    """Round logo (27 Dec 2026): square files with see-through corners, and the HTML sizes match."""
+
+    def test_logo_files_are_round(self):
+        from django.conf import settings
+        from PIL import Image
+        images = Path(settings.BASE_DIR) / 'static' / 'images'
+        for name in ('logo.png', 'logo-400.webp', 'logo-160.webp', 'favicon.png'):
+            im = Image.open(images / name).convert('RGBA')
+            self.assertEqual(im.width, im.height, name)
+            self.assertEqual(im.getpixel((1, 1))[3], 0, f'{name}: corner should be see-through')
+            self.assertGreaterEqual(im.getpixel((im.width // 2, im.height // 2))[3], 250, name)
+
+    def test_about_logo_size_matches_file(self):
+        self.assertContains(self.client.get('/about/'), 'width="400" height="400" class="about-logo')
