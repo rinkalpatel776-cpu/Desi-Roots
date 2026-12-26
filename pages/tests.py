@@ -260,3 +260,14 @@ class FooterTaglineTests(TestCase):
         # Owner's wording (25 Nov 2026), under the footer logo on every page
         for path in ('/', '/about/'):
             self.assertContains(self.client.get(path), '>Wholesale Spices & Groceries Supplier</small>', html=False)
+
+
+class NoStreetAddressTests(TestCase):
+    """The registered office is the owner's home, so pages show only the town (owner's choice, 2026-12-25)."""
+
+    def test_footer_and_legal_pages_show_town_only(self):
+        for name in ('pages:home', 'pages:privacy', 'pages:terms'):
+            body = self.client.get(reverse(name)).content.decode()
+            self.assertIn('Bristol, United Kingdom', body, name)
+            for street in ('Halls Garden', 'BS34', 'Stoke Gifford'):
+                self.assertNotIn(street, body, name)
