@@ -225,6 +225,14 @@ class ProductImage(models.Model):
     class Meta:
         ordering = ['-is_primary', 'id']
 
+    @property
+    def display_size(self):
+        """(width, height) of the photo, or the old 600x450 box if the file can't be read, so the page never breaks."""
+        try:
+            return self.image.width, self.image.height
+        except (OSError, ValueError):
+            return 600, 450
+
     def save(self, *args, **kwargs):
         if self.image:
             try:

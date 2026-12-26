@@ -35,7 +35,8 @@
       <div class="col-lg-6">
         <div class="border border-sp rounded overflow-hidden bg-white p-4 d-flex align-items-center justify-content-center" style="min-height: 400px;">
           {% if primary_image %}
-            <img src="{{ primary_image.image.url }}" alt="{{ primary_image.alt_text|default:product.name }}" class="img-fluid" style="max-height: 450px;" width="600" height="450">
+            {# Shown at its real size at most (27 Dec 2026): small photos were stretched to 600px and looked blurry #}
+            <img src="{{ primary_image.image.url }}" alt="{{ primary_image.alt_text|default:product.name }}" class="img-fluid" style="max-height: 450px; width: auto;" width="{{ primary_image.display_size.0 }}" height="{{ primary_image.display_size.1 }}">
           {% else %}
             {% include 'partials/product_placeholder.html' with name=product.name %}
           {% endif %}
