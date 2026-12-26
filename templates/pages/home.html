@@ -6,10 +6,10 @@
 {% block og_title %}Desi Roots | Wholesale Spices &amp; Groceries Bristol{% endblock %}
 {% block og_description %}Desi Roots supplies wholesale spices, lentils, rice, flour and ethnic groceries to restaurants and retailers in Bristol and nearby areas.{% endblock %}
 
-{% block extra_head %}<link href="{% static 'css/home-hero.css' %}?v=11" rel="stylesheet">
+{% block extra_head %}<link href="{% static 'css/home-hero.css' %}?v=12" rel="stylesheet">
 {# Slide 1's photo on tablets and computers is a CSS background, which browsers find late: ask for it straight away #}
-<link rel="preload" as="image" href="{% static 'images/hero-ethnic-grocery-1400.webp' %}" media="(min-width: 768px) and (max-width: 1399.98px)" fetchpriority="high">
-<link rel="preload" as="image" href="{% static 'images/hero-ethnic-grocery.webp' %}" media="(min-width: 1400px)" fetchpriority="high">{% endblock %}
+<link rel="preload" as="image" href="{% static 'images/hero/spices-wide-1400.webp' %}" media="(min-width: 768px) and (max-width: 1399.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="{% static 'images/hero/spices-wide-2048.webp' %}" media="(min-width: 1400px)" fetchpriority="high">{% endblock %}
 
 {% block content %}
 <!-- Hero slider: slide 1 spice-merchant photo, slide 2 welcome, slide 3 MDH; moves every 5 seconds (static/js/hero-slider.js) -->
@@ -18,7 +18,7 @@
  <h1 class="visually-hidden">Desi Roots | Wholesale Spices &amp; Groceries Bristol</h1>
  <div class="hs-viewport">
   <div class="hs-track">
-   <div class="hs-slide sp-hero-wrapper overflow-hidden text-white" role="group" aria-roledescription="slide" aria-label="1 of 3">
+   <div class="hs-slide sp-hero-wrapper hs-premium overflow-hidden text-white" role="group" aria-roledescription="slide" aria-label="1 of 3">
     {% comment %}Phones (21 Nov 2026): the photo's own words are too small to read on a phone, so phones get a wordless
        crop of the same photo with the same words as real text below it. Hidden on tablets and computers.{% endcomment %}
     {% comment %}Speed (21 Nov 2026): the first thing a phone shows, so it loads first; tablets and computers get an empty
@@ -32,6 +32,13 @@
      <div class="row">
       {# The buttons line up under the text on the left of the photo; centred on phones #}
       <div class="col-12 text-center text-md-start">
+       {# Tablets and computers (test, Dec 2026): the words are real text on a wordless copy of the photo, in the "premium" style #}
+       <div class="hs-p-text">
+        <p class="hs-p-tag">Desi Roots &middot; Ethnic grocery supplier</p>
+        <h2 class="hs-p-title">Authentic Flavours.<br>Quality You Can Trust.</h2>
+        <span class="hs-p-rule" aria-hidden="true"></span>
+        <p class="hs-p-lead">Spices &middot; Pulses &middot; Lentils &middot; Rice &middot; Whole spices &middot; Ethnic grocery</p>
+       </div>
        <div class="hs-m-text">
         <p class="hs-m-tag">Ethnic grocery supplier</p>
         <h2 class="hs-m-title">Authentic Flavours. <span class="hs-m-accent">Quality You Can Trust.</span></h2>

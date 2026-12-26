@@ -87,9 +87,10 @@ class AccessibilityAndLoadingTests(TestCase):
 
     def test_desktop_hero_photo_is_webp_and_preloaded(self):
         html = self.client.get('/').content.decode()
-        self.assertIn('hero-ethnic-grocery-1400.webp', html)
-        self.assertIn('hero-ethnic-grocery.webp', html)
+        self.assertIn('hero/spices-wide-1400.webp', html)
+        self.assertIn('hero/spices-wide-2048.webp', html)
         images = Path(settings.BASE_DIR) / 'static' / 'images'
-        self.assertLess((images / 'hero-ethnic-grocery-1400.webp').stat().st_size, 300_000)
+        self.assertLess((images / 'hero' / 'spices-wide-1400.webp').stat().st_size, 300_000)
+        self.assertLess((images / 'hero' / 'spices-wide-2048.webp').stat().st_size, 300_000)
         css = (Path(settings.BASE_DIR) / 'static' / 'css' / 'style.css').read_text()
         self.assertNotIn("url('../images/hero-ethnic-grocery.jpg')", css)
