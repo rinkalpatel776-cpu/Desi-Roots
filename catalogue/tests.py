@@ -889,3 +889,37 @@ class MergedProductRedirectTests(TestCase):
         body = self.client.get('/sitemap.xml').content.decode()
         self.assertIn('/products/east-end-ajwain-seeds/', body)
         self.assertNotIn('east-end-ajwain-seeds-zip', body)
+
+
+class ProductPhotoNotStretchedTests(TestCase):
+    """27 Dec 2026: the product page shows a photo at its real size at most, so small photos are not blurred."""
+
+    def setUp(self):
+        import io, shutil, tempfile
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.test import override_settings
+        from PIL import Image
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media, True)
+        self.override = override_settings(MEDIA_ROOT=self.media)
+        self.override.enable()
+        self.addCleanup(self.override.disable)
+        cat = Category.objects.create(name='Spices', slug='spices')
+        self.product = Product.objects.create(name='Small Photo Masala', slug='small-photo-masala', category=cat, is_published=True)
+        buf = io.BytesIO()
+        Image.new('RGB', (320, 480), 'gold').save(buf, 'JPEG')
+        ProductImage.objects.create(product=self.product, is_primary=True,
+                                    image=SimpleUploadedFile('small.jpg', buf.getvalue(), content_type='image/jpeg'))
+
+    def test_photo_uses_its_real_size(self):
+        html = self.client.get(f'/products/{self.product.slug}/').content.decode()
+        self.assertIn('width="320" height="480"', html)
+        self.assertIn('style="max-height: 450px; width: auto;"', html)
+        self.assertNotIn('width="600" height="450"', html)
+
+    def test_missing_file_does_not_break_the_page(self):
+        import os
+        os.remove(ProductImage.objects.get(product=self.product).image.path)
+        response = self.client.get(f'/products/{self.product.slug}/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'width="600" height="450"')
