@@ -122,8 +122,9 @@
 }
 
 /* Wide screens: the arrows join the slide dots at the bottom centre instead of being stranded at the far
-   screen edges (Floto review, 19 Nov 2026). Not pulled in at mid-height: slide 1's words are part of its photo. */
-@media (min-width: 1400px) {
+   screen edges (Floto review, 19 Nov 2026). Not pulled in at mid-height: slide 1's words are part of its photo.
+   From 992px (26 Dec 2026): at laptop width the left arrow covered "SPICES" in the photo. */
+@media (min-width: 992px) {
   .hs-arrow { top: auto; bottom: 10px; transform: none; width: 40px; height: 40px; }
   .hs-prev { left: auto; right: calc(50% + 62px); }
   .hs-next { right: auto; left: calc(50% + 62px); }

@@ -107,6 +107,29 @@ class BrowserJourneyTests(StaticLiveServerTestCase):
             self.assertLessEqual(size, max_button, f'WhatsApp button at {viewport}')
             self.no_sideways_scroll(page)
 
+    def test_hero_arrows_cover_no_text_or_buttons_on_laptops(self):
+        # At 1024px the left arrow used to sit on "SPICES" in slide 1's photo
+        for width in (1024, 1280):
+            page = self.page({'width': width, 'height': 768})
+            page.goto(self.live_server_url + '/')
+            overlaps = page.evaluate("""() => {
+                const r = e => e.getBoundingClientRect();
+                const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+                const arrows = [...document.querySelectorAll('.hs-arrow')].map(r);
+                const found = [];
+                document.querySelectorAll('.hs-slide').forEach(s => {
+                    const off = r(s).left;
+                    s.querySelectorAll('a, h2, p, li').forEach(e => {
+                        const b = r(e), moved = {left: b.left - off, right: b.right - off, top: b.top, bottom: b.bottom};
+                        if (b.width && arrows.some(a => hit(a, moved))) found.push(e.textContent.trim().slice(0, 30));
+                    });
+                });
+                const prev = r(document.querySelector('.hs-prev')), dots = r(document.querySelector('.hs-dots'));
+                return {found, besideDots: Math.abs(prev.top - dots.top) < 10};
+            }""")
+            self.assertEqual(overlaps['found'], [], f'arrows over hero text at {width}px')
+            self.assertTrue(overlaps['besideDots'], f'arrows beside the dots at {width}px')
+
     def test_hero_slider_keeps_moving_after_clicks_and_hover(self):
         page = self.page()
         page.goto(self.live_server_url + '/')
