@@ -239,7 +239,7 @@
     line-height: 1.04; color: #FAF3E6; margin: 0 0 1.6rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
   .hs-p-rule { display: block; width: 64px; height: 1px; background: #D6B67A; margin: 0 0 1.3rem; }
   .hs-p-lead { font-family: var(--sp-font-body); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
-    color: #EDE3D6; margin: 0; line-height: 1.9; }
+    color: #EDE3D6; margin: 0; line-height: 1.9; max-width: 28rem; }  /* wraps before reaching the bright lentils */
   .hs-premium .sp-hero-container { padding-top: 3rem; padding-bottom: 4rem; }
   .hs-premium .sp-hero-actions .btn { border-radius: 2px; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase;
     padding: .9rem 1.7rem; box-shadow: none; }
